@@ -1,0 +1,22 @@
+{
+  "n_image_pairs": 2799,
+  "n_disasters": 10,
+  "buildings_total": 162787,
+  "buildings_per_class": {
+    "no-damage": 117426,
+    "minor-damage": 14980,
+    "major-damage": 14161,
+    "destroyed": 13227,
+    "un-classified": 2993
+  },
+  "pixel_pct_per_class": {
+    "background": 94.078,
+    "no-damage": 4.369,
+    "minor": 0.543,
+    "major": 0.686,
+    "destroyed": 0.324
+  },
+  "images_without_buildings": 516,
+  "buildings_per_image_median": 17,
+  "buildings_per_image_max": 1843
+}
