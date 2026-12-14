@@ -29,3 +29,6 @@ Thumbs.db
 .claude/
 
 # website/ and presentations/ keep their own .gitignore files (node_modules, builds, renders)
+
+# Private notes: local only, never commit
+/documentation/
