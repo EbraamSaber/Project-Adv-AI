@@ -101,20 +101,20 @@ app/main.py         FastAPI routes: /, /api/health, /api/predict.
 app/model.py        checkpoint loading, inference, colour mask, class shares.
 app/static/         the demo's own CSS, JS and fonts.
 website/components/ one file per website section.
-website/scripts/    evaluate.py and export_assets.py generate the site's numbers and images.
+website/scripts/    evaluate.py and export_assets.py generate, the site's numbers and images.
 ```
 
 ## The one number that matters
 
 `mIoU` and `mF1` on the site are the mean over the **four damage classes**; background is
-scored in its own column and never enters the mean. Check it yourself on any row:
+scored in its own, column and never enters the mean. Check it yourself on any row:
 U-Net is `(0.4320 + 0.0802 + 0.1544 + 0.3213) / 4 = 0.2470`.
 
 ## Known limitations
 
 - There is no separate test set: the best epoch is chosen and reported on the same 420 tiles.
 - Class weights come from pixel counts over all images, validation included.
-- Mask R-CNN keeps torchvision's limit of 100 detections per image and applies no score
+- Mask R-CNN keeps torchvision's limit of 100 detections per image and applies no score,
   threshold beyond the default 0.05; overlapping lower-score masks are painted over higher ones.
 
 ## Data licence
