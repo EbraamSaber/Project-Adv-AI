@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xBD · local demo</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><span class="mark"></span>xBD</a>
+    <span class="pill">local · runs on your machine</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <p class="eyebrow">Building damage assessment</p>
+    <h1>Run the model on one tile.</h1>
+    <p class="lede">The public site is static, so it cannot run torch. This page runs on your machine, next to your checkpoint, and returns the coloured mask plus the share of each class.</p>
+  </section>
+
+  <div id="health" class="notice notice-wait">checking the model…</div>
+
+  <section class="card">
+    <form id="form">
+      <div class="drop-row">
+        <label class="drop" for="post">
+          <span class="drop-t">Post-event tile</span>
+          <span class="drop-h">required · the image after the disaster</span>
+          <span class="drop-f" data-file="post">no file chosen</span>
+          <input id="post" name="post" type="file" accept="image/*" required>
+        </label>
+        <label class="drop" for="pre">
+          <span class="drop-t">Pre-event tile</span>
+          <span class="drop-h">optional · used when the model takes 6 channels</span>
+          <span class="drop-f" data-file="pre">no file chosen</span>
+          <input id="pre" name="pre" type="file" accept="image/*">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="run" type="submit" disabled>Run the model</button>
+        <span id="state" class="state"></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div class="shots">
+      <figure class="shot">
+        <img id="out-overlay" alt="Predicted damage mask blended over the post-event tile">
+        <figcaption>Mask over the tile</figcaption>
+      </figure>
+      <figure class="shot">
+        <img id="out-mask" alt="Predicted damage mask">
+        <figcaption>Mask only</figcaption>
+      </figure>
+    </div>
+    <div class="shares">
+      <h2>Share of pixels</h2>
+      <ul id="share-list"></ul>
+      <p id="meta" class="meta"></p>
+      <p id="notes" class="notes"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>xBD Building Damage Assessment · local demo</span>
+  <span>Colours match the public site</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

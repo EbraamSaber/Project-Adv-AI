@@ -5,13 +5,15 @@ Label JSON -> 5-class damage mask, resize, and a disaster-stratified split.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-DATA_ROOT = Path(r"C:\xbd\train")
+# The xBD "train" folder (images/, labels/, targets/). Not part of the repository.
+DATA_ROOT = Path(os.environ.get("XBD_DATA_ROOT", r"C:\xbd\train"))
 IMG_DIR = DATA_ROOT / "images"
 LBL_DIR = DATA_ROOT / "labels"
 TGT_DIR = DATA_ROOT / "targets"

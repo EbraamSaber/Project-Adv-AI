@@ -1,0 +1,14 @@
+{
+  "name": "xbd-deck",
+  "private": true,
+  "scripts": {
+    "build": "node build_deck.mjs"
+  },
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/manrope": "^0.4.3",
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.6"
+  }
+}

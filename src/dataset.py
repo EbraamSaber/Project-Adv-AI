@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from src.preprocessing import build_mask, load_image
 
-MASK_DIR = Path(r"E:\Project Adv AI\outputs\masks")
+MASK_DIR = Path(__file__).resolve().parent.parent / "outputs" / "masks"
 
 try:
     _BILINEAR = Image.Resampling.BILINEAR
@@ -33,12 +33,13 @@ class XBDDataset(Dataset):
     def __len__(self):
         return len(self.ids)
 
-    def _mask(self, sid, shape):
+    def _mask(self, sid):
         cached = self.mask_dir / f"{sid}_mask.png"
         if cached.exists():
             mask = np.array(Image.open(cached).convert("L"), dtype=np.uint8)
         else:
-            mask = build_mask(sid, shape=shape)
+            # label polygons are in the native 1024x1024 frame: draw there, resize below
+            mask = build_mask(sid)
         if mask.shape != (self.size, self.size):
             mask = np.array(
                 Image.fromarray(mask).resize((self.size, self.size), _NEAREST)
@@ -49,7 +50,7 @@ class XBDDataset(Dataset):
         sid = self.ids[idx]
         img = load_image(sid, self.phase)
         img = np.array(Image.fromarray(img).resize((self.size, self.size), _BILINEAR))
-        mask = self._mask(sid, img.shape[:2])
+        mask = self._mask(sid)
 
         if self.augment:
             if np.random.rand() < 0.5:

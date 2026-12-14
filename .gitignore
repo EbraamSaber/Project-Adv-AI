@@ -1,0 +1,31 @@
+# Python
+.venv
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw xBD dataset (8 GB, licensed separately; see README)
+train_images_labels_targets
+data/
+*.tar
+*.tar.gz
+
+# Extra weight copies written by notebooks 03 and 04 (same weights as outputs/checkpoints/)
+notebooks/outputs/
+
+# OS / editor / Office lock files
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
+
+# website/ and presentations/ keep their own .gitignore files (node_modules, builds, renders)

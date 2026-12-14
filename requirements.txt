@@ -1,0 +1,22 @@
+# Python 3.13. For an NVIDIA GPU, pip takes the CUDA 12.6 builds of torch from this index.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+torchvision==0.29.1
+
+# notebooks and src/
+numpy==2.5.4
+pandas==3.1.2
+pillow==13.0.0
+matplotlib==3.11.2
+tqdm==4.70.1
+scikit-learn==1.10.0
+segmentation-models-pytorch==0.6.0
+timm==1.0.32
+jinja2==3.1.6
+jupyterlab==4.6.7
+ipykernel==7.4.0
+
+# local demo (app/)
+fastapi==0.168.0
+uvicorn==0.57.0
+python-multipart==0.0.34
