@@ -69,7 +69,7 @@ The models had different training budgets (U-Net 8 epochs, DeepLabV3+ and SegFor
 Mask R-CNN 1), so this compares these runs, not the architectures.
 
 The KNN baseline is there to show what the task is **not**. It classifies each pixel from
-its RGB values alone and scores mIoU `0.0222`, because it predicts background almost
+its RGB values alone and scores mIoU `0.0222`, because it predicts background almost.
 everywhere. Pixel colour is not enough to tell damage classes apart. That score comes from
 sampled pixels (trained on 100 images, scored on 50 validation images), not from the full
 validation set.
@@ -80,14 +80,14 @@ Notebooks `02`–`05` start with a seed cell (`SEED = 42`, deterministic cuDNN).
 first.** Without it, a re-run of the training notebooks gives different numbers.
 `01_EDA.ipynb` has no seed cell.
 
-The train/val split does not depend on that cell: `split_ids` in `src/preprocessing.py`
+The train/val split does not, depend on that cell: `split_ids` in `src/preprocessing.py`
 has its own `seed=42`. The split can still change if the set of images changes.
 
 ## Checkpoints
 
 Training saves to `outputs/checkpoints/<model>_best.pt`:
 
-- **U-Net, DeepLabV3+, SegFormer:** saved each time validation mIoU improves.
+- **U-Net, DeepLabV3+, SegFormer:** saved each time validation, mIoU improves.
 - **Mask R-CNN:** saved after each epoch. If the save fails, for example because the file
   is locked, it goes to a timestamped file, `maskrcnn_<time>.pt`.
 
@@ -97,11 +97,11 @@ memory to `notebooks/outputs/`. The demo looks for `outputs/checkpoints/unet_bes
 ## What is where
 
 ```
-app/main.py         FastAPI routes: /, /api/health, /api/predict
-app/model.py        checkpoint loading, inference, colour mask, class shares
-app/static/         the demo's own CSS, JS and fonts
-website/components/ one file per website section
-website/scripts/    evaluate.py and export_assets.py generate the site's numbers and images
+app/main.py         FastAPI routes: /, /api/health, /api/predict.
+app/model.py        checkpoint loading, inference, colour mask, class shares.
+app/static/         the demo's own CSS, JS and fonts.
+website/components/ one file per website section.
+website/scripts/    evaluate.py and export_assets.py generate the site's numbers and images.
 ```
 
 ## The one number that matters
