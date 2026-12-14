@@ -39,16 +39,16 @@ set `XBD_DATA_ROOT` to it. The demo app needs only the checkpoint, not the datas
    uvicorn app.main:app --reload
    ```
 
-   Then open <http://127.0.0.1:8000>. If torch or the checkpoint is missing the page
+   Then open <http://127.0.0.1:8000>. If torch or the checkpoint is missing the page.
    says exactly what is missing instead of throwing an error.
 
 3. **Run the website** (details in `website/README.md`):
 
    ```
-   cd website
-   npm install
-   npm run build
-   npm run preview
+   cd website.
+   npm install.
+   npm run build.
+   npm run preview.
    ```
 
    Then open <http://localhost:3000>. With step 2 also running, its demo section uses the model.
