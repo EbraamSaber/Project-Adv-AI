@@ -4,10 +4,10 @@ What lives in this folder.
 
 | folder / file | what it is | needs |
 | --- | --- | --- |
-| `notebooks/` | EDA, preprocessing, training and evaluation. | torch, scikit-learn, GPU |
-| `app/` | A local demo that runs the trained U-Net on one tile you upload. | torch + the checkpoint |
-| `website/` | The project website (Next.js, static export). Not deployed yet. | Node 20+ |
-| `presentations/` | The project slide deck and the script that builds it. | Node; PowerPoint to embed fonts |
+| `notebooks/` | EDA, preprocessing, training and evaluation. | torch, scikit-learn, GPU |.
+| `app/` | A local demo that runs the trained U-Net on one tile you upload. | torch + the checkpoint |.
+| `website/` | The project website (Next.js, static export). Not deployed yet. | Node 20+ |.
+| `presentations/` | The project slide deck and the script that builds it. | Node; PowerPoint to embed fonts |.
 
 ## Setup
 
@@ -39,7 +39,7 @@ set `XBD_DATA_ROOT` to it. The demo app needs only the checkpoint, not the datas
    uvicorn app.main:app --reload
    ```
 
-   Then open <http://127.0.0.1:8000>. If torch or the checkpoint is missing the page.
+   Then open <http://127.0.0.1:8000>. If torch or the checkpoint is missing the page
    says exactly what is missing instead of throwing an error.
 
 3. **Run the website** (details in `website/README.md`):
@@ -70,7 +70,7 @@ Mask R-CNN 1), so this compares these runs, not the architectures.
 
 The KNN baseline is there to show what the task is **not**. It classifies each pixel from
 its RGB values alone and scores mIoU `0.0222`, because it predicts background almost.
-everywhere. Pixel colour is not enough to tell damage classes apart. That score comes from
+everywhere. Pixel colour is not enough, to tell damage classes apart. That score comes from
 sampled pixels (trained on 100 images, scored on 50 validation images), not from the full
 validation set.
 
@@ -88,7 +88,7 @@ has its own `seed=42`. The split can still change if the set of images changes.
 Training saves to `outputs/checkpoints/<model>_best.pt`:
 
 - **U-Net, DeepLabV3+, SegFormer:** saved each time validation, mIoU improves.
-- **Mask R-CNN:** saved after each epoch. If the save fails, for example because the file
+- **Mask R-CNN:** saved after each epoch. If the save fails, for example because the file,
   is locked, it goes to a timestamped file, `maskrcnn_<time>.pt`.
 
 The last cells of notebooks `03` and `04` can also save extra `.pth` copies of the model in
@@ -122,3 +122,12 @@ U-Net is `(0.4320 + 0.0802 + 0.1544 + 0.3213) / 4 = 0.2470`.
 xBD imagery, and the tiles and figures derived from it here, are under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use
 with attribution.
+
+
+Development Team
+Ebraam Saber
+Peter Peshoy
+David Farid
+Aml Abdelrhman
+Habiba Yasser
+Razan Elkhateeb
